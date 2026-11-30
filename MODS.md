@@ -1,31 +1,31 @@
-# Mod compatibility — Valheim 1.0.21
+# Mod compatibility — Valheim 1.0.31
 
-Updated **2026-11-06** against the installed Windows Steam game: build **26249040**,
-Valheim **1.0.21** (network version **41**), Unity **6000.0.75.2503836**.
+Updated **2026-11-29** against the installed Windows Steam game: build **26948984**,
+Valheim **1.0.31** (network version **42**), Unity **6000.0.85.11544624**.
 
-Steam had already installed this stable game release before the mod update. Iron Gate
-published it on **2026-10-28** and explicitly retained crossplay during the staged
-platform rollout; see the [official 1.0.21 patch notes](https://www.valheimgame.com/news/patch-1-0-21/).
-Both 1.0.20 and 1.0.21 use network version **41**.
+Steam had already installed the current game before the mod update. Iron Gate's
+[1.0.31 hotfix](https://valheim.com/news/hotfix-1-0-31/) was released on **2026-11-26**.
+The preceding [1.0.30 patch](https://valheim.com/news/patch-1-0-30/) updated Unity and
+changed network compatibility: **1.0.30 and 1.0.31** can connect to each other, but
+servers on **1.0.21 / network 41** need updating. The current startup log confirms
+network version **42** locally.
 
-Published stable releases were checked on **2026-11-06**. The only newly published
-component is EquipmentAndQuickSlots **3.2.0**, replacing **3.1.3**. The game, framework,
-native loaders and other four plugins remain current and unchanged. Its published
-Thunderstore DLL was installed; all **37** pre-update local config values, including
-the `I`, `O`, `P` hotkeys, were retained and **12** defaults were added (**49** total).
-The other four config files' settings are unchanged: ValheimPlus **497** entries,
-BepInEx **24**, CraftFromContainers **28** and SmartContainers **47**. All five files
-therefore contain **645** section/key/value entries in total.
+The stable-release audit found two plugin updates: Jotunn **2.30.2 → 2.30.3** and
+EquipmentAndQuickSlots **3.2.0 → 3.2.1**. The framework, native loaders and other three
+plugins remain current and unchanged. No new config bindings/defaults were observed;
+all pre-update local values were preserved. Current config counts are ValheimPlus
+**497**, EquipmentAndQuickSlots **49**, CraftFromContainers **28**, BepInEx **24** and
+SmartContainers **48**: **646** entries across five files. The extra SmartContainers
+entry is an existing user-added local food group now captured in this repository,
+not an update-generated default. `hudMessageEnabled = false` and `I`, `O`, `P` remain unchanged.
 
-A graphical startup test using disposable saves loaded all five plugins with
-**5 loaded, 0 skipped, 0 failed** and no errors or exceptions. No character, world
-or server was selected. The exact **1.0.21 + BepInExPack 5.4.2360 + ValheimPlus 10.4.0.0**
-combination is locally startup-tested, not listed in the author's published compatibility
-matrix. Multiplayer, equipment contents, old-save migration, crafting/container behavior
-and macOS execution have not been verified for this update. Startup testing also does
-not verify EquipmentAndQuickSlots' full-inventory rescue or death/gravestone behavior.
-The October 29 and October 16 startup tests and October 13 multiplayer session below
-describe older profiles.
+A graphical test using disposable saves loaded all five plugins with **5 loaded,
+0 skipped, 0 failed** and no errors or exceptions. No character, world or server was
+selected. This validates local startup with the new Unity/game version, not gameplay,
+controller behavior, item rescue, multiplayer or macOS execution. The unchanged
+ValheimPlus release's published matrix covers an older game/framework combination;
+it is not author certification for this current profile. Earlier validation below
+is historical.
 
 ## Versions and sources
 
@@ -33,9 +33,9 @@ describe older profiles.
 |---|---:|---|
 | BepInExPack_Valheim | **5.4.2360** / BepInEx **5.4.23.6** | Latest installed pack, confirmed in the startup log. Includes a Windows buffer fix and native Apple Silicon support with updated loaders. [Thunderstore](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/) |
 | UnityDoorstop | Windows/macOS/Linux **4.6.0** | Updated native loaders from pack 5.4.2360; the macOS dylib is universal arm64 + x86_64. The repository preserves its custom Intel/Rosetta launcher behavior instead of switching Apple Silicon to native execution. macOS runtime remains untested. |
-| Jotunn | **2.30.2** | New dependency of EquipmentAndQuickSlots 3.x; includes Valheim 1.0 and build-menu fixes. [Thunderstore](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/) |
+| Jotunn | **2.30.3** | Replaces 2.30.2. Fixes SoftReference locations/rooms and other integration/UI issues; the SoftReference fix requires Valheim 1.0.30+, satisfied by 1.0.31. [Release notes](https://github.com/Valheim-Modding/Jotunn/releases/tag/v2.30.3), [Thunderstore](https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/) |
 | ValheimPlus (Grantapher) | package **10.4.0** / plugin **10.4.0.0** | Replaces 0.10.3.0; upstream dropped the leading 0 in the plugin version. Manifest requires BepInExPack 5.4.2351, satisfied by installed 5.4.2360. [Release notes](https://github.com/Grantapher/ValheimPlus/releases/tag/10.4.0.0), [Thunderstore](https://thunderstore.io/c/valheim/p/Grantapher/ValheimPlus_Grantapher_Temporary/) |
-| EquipmentAndQuickSlots (RandyKnapp/MidnightsFX) | **3.2.0** | Published stable update from 3.1.3. Adds container-window controls, controller combinations and optional favorite marks, with rescue and build-menu key fixes. Requires Jotunn 2.30.2 and BepInExPack 5.4.2360, both already installed. [Thunderstore](https://thunderstore.io/c/valheim/p/RandyKnapp/EquipmentAndQuickSlots/v/3.2.0/), [changelog](https://thunderstore.io/c/valheim/p/RandyKnapp/EquipmentAndQuickSlots/changelog/) |
+| EquipmentAndQuickSlots (RandyKnapp/MidnightsFX) | **3.2.1** | Published update from 3.2.0 for optional Auga 1.4.1+ compatibility. Requires Jotunn ≥2.30.2 and BepInExPack ≥5.4.2360, satisfied by the installed profile. [Thunderstore](https://thunderstore.io/c/valheim/p/RandyKnapp/EquipmentAndQuickSlots/v/3.2.1/), [changelog](https://thunderstore.io/c/valheim/p/RandyKnapp/EquipmentAndQuickSlots/changelog/) |
 | CraftFromContainers (aedenthorn/UnderHeiz port) | package **4.0.70** / plugin **4.0.7** | Replaces 3.8.3 with the active Valheim 1.0 port while retaining GUID `aedenthorn.CraftFromContainers` and its config path. [Thunderstore](https://thunderstore.io/c/valheim/p/UnderHeiz/CraftFromContainers/) |
 | SmartContainers (Flueno/PONEIS port) | **1.8.3** | Replaces 1.7.0 with the active Unity 6/Valheim 1.0 port. It retains GUID `flueno.SmartContainers` and the existing config. [Thunderstore](https://thunderstore.io/c/valheim/p/PONEIS/SmartContainers/) |
 
@@ -43,11 +43,41 @@ The original Flueno and aedenthorn Thunderstore packages are deprecated. The sel
 ports retain their plugin identities and config locations instead of introducing
 similarly named, unrelated replacements.
 
-EquipmentAndQuickSlots uses the published **3.2.0** package, not an unreleased source
-build. Jotunn **2.30.2** remains the latest stable
-[GitHub release](https://github.com/Valheim-Modding/Jotunn/releases/tag/v2.30.2).
+Both updates use published stable payloads. The standalone GitHub Jotunn DLL matches
+its Thunderstore payload; EquipmentAndQuickSlots uses the published Thunderstore DLL.
+Optional configuration managers and Auga were not added as dependencies of this profile.
 
-## EquipmentAndQuickSlots 3.2.0 changes — 2026-11-06
+## November 29 plugin changes
+
+Jotunn **2.30.3** fixes configuration-manager integration/mouse capture, build-preview
+categories, duplicate button audio, ragdoll effects, asset-name warnings and SoftReference
+locations/rooms. The configuration-manager integrations are optional. Its
+[standalone DLL](https://github.com/Valheim-Modding/Jotunn/releases/download/v2.30.3/Jotunn.dll)
+is **526,848 bytes**, SHA-256
+`14ec62013295ba8c7f01fd4548b4fbccfd7c3947feb1b1a813f291ec384c72ec`.
+
+EquipmentAndQuickSlots **3.2.1** adds compatibility with optional **Auga 1.4.1+**.
+The published DLL is **672,768 bytes**, SHA-256
+`5aa81fe0fff3e5062a818e4d762e040dd3860d9af1b374220ca945ee3defefe0`.
+The runtime config remains **49** entries with all previous local values intact.
+No new save-format migration is announced for this update; the separate old
+**2.x → 3.x** caution below still applies.
+
+## OptiScaler exclusion and local disable — 2026-11-29
+
+OptiScaler is excluded from this repository and its deployable payload. The active
+local game-root `winmm.dll` was identified as OptiScaler by its product/original-filename
+metadata and moved into a recoverable backup outside the game folder. Dormant OptiScaler
+assets/dependencies remain on disk; this was an injector disable, not a full uninstall.
+
+The fresh test inspected **144** loaded modules: no OptiScaler module was loaded and
+the only `WINMM.dll` was the Windows system copy. ReShade's game-local `dxgi.dll` and
+the BepInEx `winhttp.dll` loader were still loaded. ReShade's DLL/settings/preset
+hashes and the old OptiScaler log were unchanged. Deployment and sync use named mod/loader
+paths; OptiScaler files must not be copied into `mods/`, and legitimate BepInEx
+`winhttp.dll` remains part of the payload.
+
+## Historical EquipmentAndQuickSlots 3.2.0 update — 2026-11-06
 
 The [published package](https://thunderstore.io/c/valheim/p/RandyKnapp/EquipmentAndQuickSlots/v/3.2.0/)
 was released on **2026-10-30 at 03:40 UTC** (**2026-10-29 at 23:40 Toronto time**).
@@ -141,8 +171,9 @@ platform loaders were preserved.
 
 ## Preserved settings and migrations
 
-- EquipmentAndQuickSlots **3.2.0** retained all **37** pre-update local values and added
-  **12** defaults (**49** total), preserving the `I`, `O`, and `P` quick-slot keys.
+- The November 6 EquipmentAndQuickSlots **3.2.0** update retained all **37** pre-update
+  local values and added **12** defaults (**49** total). The November 29 **3.2.1**
+  update preserves all **49** entries and the `I`, `O`, and `P` quick-slot keys.
   The older **2.x → 3.x** character-data migration caution still applies: version 3.x
   adds a trinket slot, supports up to six quick slots, and automatically migrates 2.x
   character slot data on first login. **There is no downgrade path after that character
@@ -155,7 +186,7 @@ platform loaders were preserved.
   section remains enabled with `enforceMod = true` and `serverSyncsConfig = true`;
   `difficultyScaleRange = 200` was preserved but does not apply while the Game section
   is disabled. On **2026-10-29**, all **471** pre-update local values were retained and
-  **26** defaults were added (**497** total). Its **497** values are unchanged on November 6.
+  **26** defaults were added (**497** total). Its **497** values are unchanged on November 29.
 - CraftFromContainers kept `aedenthorn.CraftFromContainers.cfg`. The new fuel, ore,
   and cooking pull switches are enabled, preserving the old profile's behavior.
 - SmartContainers kept `flueno.SmartContainers.cfg` and its routing/group settings.
@@ -163,6 +194,8 @@ platform loaders were preserved.
   On **2026-11-08**, `[General] hudMessageEnabled = false` was set to hide the
   routed-item HUD notification. Routing, transfer sounds and chest highlighting stay
   enabled. Restart Valheim after changing this option to apply it.
+  The November 29 snapshot also captures an existing local custom food group, bringing
+  the config to **48** entries without changing any pre-update local value.
 
 The October 29 snapshot also captures three pre-existing local `FireSource` settings:
 `enabled = true`, `autoFuel = true`, and `autoRange = 50`. They differ from the previous
@@ -173,7 +206,30 @@ captured on October 16, when the older repository values were **10** and **14**.
 
 ## Validation performed
 
-### Current profile startup — 2026-11-06
+### Current profile startup — 2026-11-29
+
+A graphical Windows startup test used a disposable save directory. It initialized the
+NVIDIA GPU, Steam and PlayFab, and loaded the `start.unity` main-menu scene. The fresh
+log identified Valheim **1.0.31 / network 42**, Unity **6000.0.85.11544624** and BepInEx
+**5.4.23.6** / pack **5.4.2360**, followed by:
+
+```text
+Valheim Version: 1.0.31
+Loading [Craft From Containers 4.0.7]
+Loading [Jotunn 2.30.3]
+Loading [Smart Containers Mod 1.8.3]
+Loading [Valheim Plus 10.4.0.0]
+Loading [Equipment and Quick Slots 3.2.1]
+Chainloader startup complete (5 loaded, 0 skipped, 0 failed)
+```
+
+No error or exception matched in the fresh log. All pre-update local settings were
+preserved without schema additions. No character, world or server was selected;
+only the test process was stopped. The separate module inspection above confirms
+OptiScaler was not loaded during this test. Controller input, item rescue, death/gravestone
+handling, gameplay, server compatibility and macOS execution remain untested.
+
+### Historical profile startup — 2026-11-06
 
 A graphical Windows startup test used a disposable save directory. It initialized the
 NVIDIA GPU, Steam and PlayFab, and loaded the `start.unity` main-menu scene. The fresh
@@ -243,7 +299,7 @@ The most recent gameplay log from Valheim **1.0.20** with the older ValheimPlus
 **0.10.2.0** contained repeated `ShadowPerson1` Standard-shader/property errors. They
 were not reproduced during the later main-menu tests. Their cause has not been diagnosed,
 and menu-only tests do not demonstrate that the gameplay issue is fixed. No new
-character/world play test was performed on October 29 or November 6.
+character/world play test was performed on October 29, November 6 or November 29.
 
 ### Historical startup tests — 2026-10-06
 
@@ -275,7 +331,7 @@ migration or individual crafting/container features.
 ### Historical running-session review — 2026-10-13
 
 This session used Valheim **1.0.17 / network 40** and ValheimPlus **0.10.2.0**;
-it does not validate the current **1.0.21 / 10.4.0.0** profile. The existing live session
+it does not validate the current **1.0.31 / 10.4.0.0** profile. The existing live session
 was inspected without restarting or modifying the game. The log contains the same
 five plugin versions shown in the historical startup test above, followed by:
 
@@ -354,19 +410,20 @@ placeholder text, and credits; see the [official patch notes](https://www.valhei
 4. Test crafting/building, fuel/ore/cooking pulls, and SmartContainers routing on a
    disposable or backed-up world.
 5. Keep modded clients on this profile and coordinate server changes separately, with
-   game network version **41** and matching **ValheimPlus 10.4.0.0** on server and clients.
+   game network version **42** and matching **ValheimPlus 10.4.0.0** on server and clients.
    Its minimum required plugin version is
    also **10.4.0.0**; the enabled `enforceMod` check rejects older **0.10.3.0** clients
-   or servers. Keep enforcement enabled. Valheim 1.0.20 and 1.0.21 share network 41;
-   an exact 1.0.21 game version is not a new network gate. Coordinate server changes
-   separately and preserve its authoritative config rather than replacing it with the
-   client baseline.
+   or servers. Keep enforcement enabled. **Valheim 1.0.30 and 1.0.31** are compatible;
+   the old **1.0.21 / network 41** server needs updating. Preserve its authoritative
+   config rather than replacing it with the client baseline.
 6. Verify a new connection and server-config receipt with the current profile. The
    previous **1.0.17 / 0.10.2.0** connection is historical, and no updated server was
    joined during this update. Jotunn checks exact major/minor/patch equality when
-   installed on both sides; its own `VersionCheckOnly` policy does not require it on
-   a server where it is absent. See the [Jotunn policy declaration](https://github.com/Valheim-Modding/Jotunn/blob/v2.30.2/JotunnLib/Main.cs),
-   [policy semantics](https://github.com/Valheim-Modding/Jotunn/blob/v2.30.2/JotunnLib/Documentation/tutorials/networkcompatibility.md),
+   installed on both sides, so a server with Jotunn must also use **2.30.3**, not
+   **2.30.2**. Its own `VersionCheckOnly` policy does not require it on a server where
+   it is absent. EquipmentAndQuickSlots remains usable client-side, with optional
+   server-admin balance synchronization. See the [Jotunn policy declaration](https://github.com/Valheim-Modding/Jotunn/blob/v2.30.3/JotunnLib/Main.cs),
+   [policy semantics](https://valheim-modding.github.io/Jotunn/tutorials/networkcompatibility.html),
    and [ValheimPlus version/config enforcement](https://github.com/Grantapher/ValheimPlus/blob/10.4.0.0/README.md#server-config--version-control-about-version-enforcement).
 
 ## Integrity
@@ -385,4 +442,9 @@ at LF line endings on Windows, avoiding checksum failures caused by newline conv
 The **2026-11-06** verification passed all **30** checksum entries, matched all **26**
 Windows runtime payload files to the local installation, and matched **645** effective
 settings across five config files. Only the EquipmentAndQuickSlots binary changed
-in the checksum manifest during this refresh.
+in the checksum manifest during that November 6 refresh.
+
+The **2026-11-29** verification passed all **30** checksum entries, matched all **26**
+Windows runtime payload files, and matched **646** effective settings across five
+configs. Jotunn and EquipmentAndQuickSlots are the only changed plugin binaries.
+No OptiScaler artifact is tracked or included in the payload.

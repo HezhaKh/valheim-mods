@@ -4,41 +4,47 @@ Version-controlled home for the mod profile shared by my Windows PC and MacBookP
 The canonical files live in `mods/`. Windows uses the bundled `winhttp.dll` loader;
 macOS uses `deploy.sh` and the bundled shell launcher.
 
-## Current status: Valheim 1.0.21
+## Current status: Valheim 1.0.31
 
-Updated and startup-tested on Windows on **2026-11-06**. EquipmentAndQuickSlots is now
-the published stable **3.2.0** release, with the existing `I`, `O`, `P` hotkeys and all
-**37** prior local settings retained; **12** new defaults bring its config to **49**
-entries. The game and other mods remain current and unchanged: Steam build **26249040**,
-Valheim **1.0.21** / network **41**, BepInExPack **5.4.2360** / BepInEx **5.4.23.6**,
-Jotunn **2.30.2**, ValheimPlus package **10.4.0** / plugin **10.4.0.0**,
-CraftFromContainers **4.0.7** and SmartContainers **1.8.3**. A graphical test using
-disposable saves loaded all five plugins (**5 loaded, 0 skipped, 0 failed**), initialized
-the main menu, and logged no errors or exceptions. No character, world or server was
-selected; controller input, item rescue and server play remain untested. See
-[MODS.md](MODS.md) for sources, new defaults and gameplay checks still needed.
+Updated and startup-tested on Windows on **2026-11-29**: Steam build **26948984**,
+Valheim **1.0.31 / network 42**, Jotunn **2.30.3**, and EquipmentAndQuickSlots **3.2.1**.
+BepInExPack **5.4.2360** / BepInEx **5.4.23.6**, ValheimPlus package **10.4.0** / plugin
+**10.4.0.0**, CraftFromContainers **4.0.7** and SmartContainers **1.8.3** remain current
+and unchanged. All prior local settings and the `I`, `O`, `P` hotkeys were preserved;
+no new config defaults were added. A graphical test using disposable saves loaded all
+five plugins (**5 loaded, 0 skipped, 0 failed**) and reached the main menu without errors
+or exceptions. No character, world or server was selected. Gameplay, controller input,
+item rescue, server play and macOS execution remain untested for this profile.
+See [MODS.md](MODS.md) for sources, settings and validation details.
 
-For the same server, use this profile on every modded client, keep game network version
-**41**, and coordinate **ValheimPlus 10.4.0.0** on the server and clients. The enabled
-`enforceMod` setting rejects the older **0.10.3.0** plugin; keep enforcement enabled.
-Valheim **1.0.20** and **1.0.21** both use network 41, so an exact 1.0.21 version is not
-a new network requirement. The current game/profile is recommended, but multiplayer
-with this update has not yet been tested. Upstream ValheimPlus lists 1.0.20 with the
-older framework; **1.0.21 + BepInExPack 5.4.2360** is locally startup-tested here.
+To join the same server, its game must use **network 42**: **1.0.30 and 1.0.31** are
+compatible, while the old **1.0.21 / network 41** server needs updating. Keep
+**ValheimPlus 10.4.0.0** matched on server and clients, with `enforceMod` enabled.
+If the server also has Jotunn, it must match **2.30.3**, including the patch number;
+a server without Jotunn does not need it solely because this client has it.
+Multiplayer with this updated profile has not been tested. ValheimPlus's published
+matrix still lists the older 1.0.20/framework combination; the current profile is
+locally startup-tested rather than author-certified for 1.0.31.
 EquipmentAndQuickSlots supports client-only installation; installing it on the server
 also provides server-controlled balance settings.
 
-The **2026-10-29** main-menu test used EquipmentAndQuickSlots **3.1.3** with the same
-game and ValheimPlus versions as today. The **2026-10-16** test used Valheim **1.0.20** /
-ValheimPlus **0.10.3.0**.
-The successful **2026-10-13** multiplayer session, including saves and normal logout
-reviewed on **2026-10-14**, used **1.0.17 / 0.10.2.0**. These are historical results.
+Earlier startup tests used older game/mod profiles. The successful **2026-10-13**
+multiplayer session, including saves and normal logout reviewed on **2026-10-14**,
+used **1.0.17 / 0.10.2.0**. These are historical results.
 
 Back up characters and worlds before the first real login. EquipmentAndQuickSlots 3.x
 automatically migrates the old 2.x slot data when a character is loaded, and that saved
 migration has no downgrade path. Keep modded clients on the same profile revision and
 compatible game network version. With `serverSyncsConfig = true`, ValheimPlus receives the server's
 settings after joining; those runtime overrides can differ from the local config file.
+
+## OptiScaler exclusion
+
+OptiScaler is outside this repository and deployable payload. On **2026-11-29**, the
+local OptiScaler injector named `winmm.dll` was moved to a recoverable backup outside
+the game folder. The test process loaded no OptiScaler modules. Dormant assets remain
+on disk, so this is an injector disable, not a full uninstall. ReShade's `dxgi.dll`
+and its settings were left unchanged; the BepInEx `winhttp.dll` loader remains installed.
 
 ## Windows installation, step by step
 
@@ -55,8 +61,8 @@ Use your own Steam game folder on another PC.
    ```
 
    Keep all files from the same revision. This profile was startup-tested with Valheim
-   **1.0.21**, network **41**, EquipmentAndQuickSlots **3.2.0**, and ValheimPlus
-   **10.4.0.0**. Use the current Steam game and coordinate the ValheimPlus version with
+   **1.0.31**, network **42**, Jotunn **2.30.3**, EquipmentAndQuickSlots **3.2.1** and
+   ValheimPlus **10.4.0.0**. Coordinate network 42 and the required mod versions with
    the server before joining. Later game updates need a fresh compatibility check.
 3. **Open the game folder.** In Steam, right-click **Valheim → Properties → Installed Files → Browse**.
    Confirm that `valheim.exe` is directly inside the folder.
@@ -74,31 +80,33 @@ Use your own Steam game folder on another PC.
 
    The result must be `Valheim\BepInEx\plugins\*.dll`, not `Valheim\mods\BepInEx\plugins\*.dll`.
    The `.sh` launchers and `doorstop_libs` are for other platforms and are not needed on Windows.
+   Copy only this payload, not the entire game folder or separate OptiScaler files.
 6. **Set Windows launch options.** Steam → Valheim → Properties → General → Launch Options
    can be empty. Remove any copied macOS `start_game_bepinex.sh` command. Start Valheim
    normally from Steam; `winhttp.dll` activates BepInEx automatically.
 7. **Verify the first launch.** Open `BepInEx\LogOutput.log` in the game folder and look for:
 
    ```text
-   Valheim Version: 1.0.21
+   Valheim Version: 1.0.31
    Loading [Craft From Containers 4.0.7]
-   Loading [Jotunn 2.30.2]
+   Loading [Jotunn 2.30.3]
    Loading [Smart Containers Mod 1.8.3]
    Loading [Valheim Plus 10.4.0.0]
-   Loading [Equipment and Quick Slots 3.2.0]
+   Loading [Equipment and Quick Slots 3.2.1]
    Chainloader startup complete (5 loaded, 0 skipped, 0 failed)
    ```
 
    The real loading lines also contain each plugin's GUID. Investigate missing plugins,
    exceptions, or version mismatches before loading a character with extra-slot items.
 8. **Join the same server once its versions match.** Confirm that the server uses game
-   network **41** and ValheimPlus **10.4.0.0**, then use its existing address and
-   password. Check the log for matching versions and receipt of the server config.
+   network **42** and ValheimPlus **10.4.0.0**. If Jotunn is installed on the server,
+   update it to **2.30.3** too. Use the existing address and password, then check the
+   log for matching versions and receipt of the server config.
    Do not disable version enforcement to connect to the old profile. Verify your equipment
    and quick slots (`I`, `O`, `P`) after spawning, then check crafting and container behavior.
    The current profile has passed startup testing; server play and individual mechanics
    still need an in-game check. The **2026-10-13** successful spawn was on the older profile.
-   Updating the game from 1.0.20 to 1.0.21 does not itself change network version 41.
+   A server still using **1.0.21 / network 41** cannot accept this updated client.
 
 ## Layout
 

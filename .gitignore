@@ -9,3 +9,14 @@ mods/BepInEx/vplus-data/
 
 # Local source artifacts (kept on disk, not tracked). mods/ supersedes the zip.
 *.zip
+
+# OptiScaler is outside this mod profile. Do not capture its files or proxy injector.
+[Oo]pti[Ss]caler/
+[Oo]pti[Ss]caler*.dll
+[Oo]pti[Ss]caler*.asi
+[Oo]pti[Ss]caler*.ini
+[Oo]pti[Ss]caler*.7z
+[Dd]3[Dd]12_[Oo]pti[Ss]caler/
+Remove_OptiScaler.bat
+/winmm.dll
+/mods/winmm.dll
